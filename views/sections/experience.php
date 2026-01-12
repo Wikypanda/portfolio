@@ -18,6 +18,19 @@
                 <span class="experience-period"><?php echo htmlspecialchars($exp['period']); ?></span>
             </div>
             <p class="experience-description"><?php echo htmlspecialchars($exp['description']); ?></p>
+            <?php if (isset($exp['competences']) && !empty($exp['competences'])): ?>
+            <div class="experience-competences">
+                <span class="competences-label">Compétences développées :</span>
+                <div class="competences-list">
+                    <?php foreach ($exp['competences'] as $compCode => $compDescription): ?>
+                    <div class="competence-item">
+                        <span class="competence-badge"><?php echo htmlspecialchars($compCode); ?></span>
+                        <span class="competence-description"><?php echo htmlspecialchars($compDescription); ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
         </div>
         <?php endforeach; ?>
     </div>

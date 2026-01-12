@@ -17,6 +17,14 @@
                 <span class="tech-tag"><?php echo htmlspecialchars($tech); ?></span>
                 <?php endforeach; ?>
             </div>
+            <?php if (isset($project['competences']) && !empty($project['competences'])): ?>
+            <div class="project-competences">
+                <span class="competences-label">Compétences :</span>
+                <?php foreach (array_keys($project['competences']) as $compCode): ?>
+                <span class="competence-badge"><?php echo htmlspecialchars($compCode); ?></span>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
             <button class="project-btn" onclick="viewProject(<?php echo $project['id']; ?>)">
                 Voir le projet
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
