@@ -1,7 +1,3 @@
-// ============================================
-// MODEL - models/PortfolioModel.php
-// ============================================
-
 <?php
 class PortfolioModel {
     private $db;
@@ -12,33 +8,30 @@ class PortfolioModel {
     
     public function getProfile() {
         return [
-            'name' => 'Votre Nom',
-            'title' => 'Développeur Full Stack',
-            'bio' => 'Passionné par le développement web et la création d\'applications innovantes. Expert en architecture MVC et technologies modernes.',
-            'email' => 'votre.email@example.com',
-            'github' => 'github.com/votreprofil',
-            'linkedin' => 'linkedin.com/in/votreprofil',
+            'name' => 'Perez Elias',
+            'title' => 'Développeur',
+            'bio' => 'J\'aime la créativité et le code propre. Passionné par le développement web et les nouvelles technologies.',
+            'email' => 'eliasperez2006@gmail.com',
+            'github' => 'github.com/Wikypanda',
+            'linkedin' => 'linkedin.com/in/elias-perez-0a668a265',
             'photo' => 'assets/img/profile.jpg'
         ];
-    }
+    }    
     
     public function getSkills() {
         return [
+           
             [
-                'category' => 'Frontend',
-                'items' => ['React', 'Vue.js', 'HTML/CSS', 'JavaScript', 'Tailwind CSS']
+                'category' => 'Soft Skills',
+                'items' => ['Gestion de projets', 'Analyser un besoin client', 'Agile / Scrum', 'Cycle en V', 'Travail en équipe']
             ],
             [
-                'category' => 'Backend',
-                'items' => ['PHP', 'Node.js', 'Python', 'Laravel', 'Express']
-            ],
-            [
-                'category' => 'Base de données',
-                'items' => ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis']
+                'category' => 'Langages',
+                'items' => ['MySQL', 'PHP', 'HTML/CSS', 'Java', 'C#']
             ],
             [
                 'category' => 'Outils',
-                'items' => ['Git', 'Docker', 'CI/CD', 'REST API', 'Architecture MVC']
+                'items' => ['Git', 'Docker', 'phpMyAdmin', 'REST API', 'Architecture MVC']
             ]
         ];
     }
@@ -47,26 +40,19 @@ class PortfolioModel {
         return [
             [
                 'id' => 1,
-                'title' => 'Application E-commerce',
-                'description' => 'Plateforme de vente en ligne avec panier, paiement sécurisé et gestion des stocks en architecture MVC.',
-                'tech' => ['PHP', 'MySQL', 'JavaScript'],
-                'link' => '#',
+                'title' => 'Site M2L',
+                'description' => 'Plateforme de gestion de la ligue Lorraine en architecture MVC.',
+                'tech' => ['PHP', 'MySQL', 'CSS'],
+                'link' => 'm2lv4/m2lv4/',
                 'image' => 'assets/img/project1.jpg'
             ],
+           
             [
                 'id' => 2,
-                'title' => 'Système de gestion',
-                'description' => 'Application de gestion d\'entreprise avec dashboard analytique et exports PDF.',
-                'tech' => ['Laravel', 'Vue.js', 'PostgreSQL'],
-                'link' => '#',
-                'image' => 'assets/img/project2.jpg'
-            ],
-            [
-                'id' => 3,
-                'title' => 'API RESTful',
-                'description' => 'API robuste avec authentification JWT, documentation Swagger et tests unitaires.',
-                'tech' => ['Node.js', 'Express', 'MongoDB'],
-                'link' => '#',
+                'title' => 'API Armée',
+                'description' => 'API robuste pour la gestion de tournoi esport et tests unitaires.',
+                'tech' => ['PHP', 'css/js', 'MySQL'],
+                'link' => 'ap-armee',
                 'image' => 'assets/img/project3.jpg'
             ]
         ];
@@ -86,17 +72,17 @@ class PortfolioModel {
         return [
             [
                 'id' => 1,
-                'role' => 'Développeur Full Stack',
-                'company' => 'Entreprise XYZ',
-                'period' => '2022 - Présent',
-                'description' => 'Développement d\'applications web en architecture MVC, maintenance et optimisation de code.'
+                'role' => 'Technicien Système et Réseaux',
+                'company' => 'Sabena TECHNICS',
+                'period' => 'Mai 2025',
+                'description' => 'Maintenace du parc informatique et gestion des réseaux internes ainsi que la gestion des tickets incidents'
             ],
             [
                 'id' => 2,
-                'role' => 'Développeur Web',
-                'company' => 'Agence ABC',
-                'period' => '2020 - 2022',
-                'description' => 'Création de sites web responsive et applications métier pour divers clients.'
+                'role' => 'Développeur SAP',
+                'company' => 'Sabena TECHNICS',
+                'period' => 'févier - mars 2026',
+                'description' => 'Création de nouvelles fonctionalités dans SAP.'
             ]
         ];
     }

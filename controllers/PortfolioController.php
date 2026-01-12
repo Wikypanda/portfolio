@@ -1,7 +1,3 @@
-// ============================================
-// CONTROLLER - controllers/PortfolioController.php
-// ============================================
-
 <?php
 require_once 'models/PortfolioModel.php';
 
