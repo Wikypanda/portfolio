@@ -27,6 +27,9 @@
                 case 'experience':
                     include 'views/sections/experience.php';
                     break;
+                case 'tech-watch':
+                    include 'views/sections/tech-watch.php';
+                    break;
                 case 'contact':
                     include 'views/sections/contact.php';
                     break;

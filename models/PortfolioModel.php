@@ -1,4 +1,6 @@
 <?php
+require_once 'lib/RSSFeedParser.php';
+
 class PortfolioModel {
     private $db;
     
@@ -59,11 +61,11 @@ class PortfolioModel {
         return [
             [
                 'id' => 1,
-                'title' => 'Site M2L',
+                'title' => 'Site dynamique M2L',
                 'description' => 'Plateforme de gestion de la ligue Lorraine en architecture MVC.',
                 'tech' => ['PHP', 'MySQL', 'CSS'],
-                'link' => 'm2lv4/m2lv4/',
-                'image' => 'assets/img/project1.jpg',
+                'link' => 'projets/m2lv4/m2lv4/',
+                'image' => 'assets/img/profile.jpg',
                 'competences' => [
                     'B1.3' => 'Développement d\'un site web pour la présence en ligne de la M2L',
                     'B1.4' => 'Travail en mode projet avec méthodologie structurée',
@@ -76,14 +78,28 @@ class PortfolioModel {
                 'title' => 'API Armée',
                 'description' => 'API robuste pour la gestion de tournoi esport et tests unitaires.',
                 'tech' => ['PHP', 'css/js', 'MySQL'],
-                'link' => 'ap_armee\ap-armee-final\accueil.php',
-                'image' => 'assets/img/project3.jpg',
+                'link' => 'projets/ap_armee\ap-armee-final\accueil.php',
+                'image' => 'assets/img/logo-Aparmee.png',
                 'competences' => [
                     'B1.3' => 'Création d\'une interface web pour la gestion de tournois esport',
                     'B1.4' => 'Gestion de projet avec documentation technique (GUIDE_API)',
                     'B1.5' => 'Mise en place d\'une API REST avec authentification JWT et tests unitaires'
                 ]
+                ],
+            [
+                'id' => 3,
+                'title' => 'Site statique M2L',
+                'description' => 'Site web statique pour la présentation de services.',
+                'tech' => ['HTML', 'CSS'],
+                'link' => 'projets/Site_statique/index.html',
+                'image' => 'assets/img/project3.jpg',
+                'competences' => [
+                    'B1.3' => 'Création d\'une interface web pour la gestion de tournois esport',
+                    'B1.4' => 'Travail en équipe ainsi que gestion de projet',
+                    'B1.5' => 'Test de validation et mise en production'
+                ]
             ]
+            
         ];
     }
     
@@ -104,7 +120,7 @@ class PortfolioModel {
                 'role' => 'Technicien Système et Réseaux',
                 'company' => 'Sabena TECHNICS',
                 'period' => 'Mai 2025',
-                'description' => 'Maintenace du parc informatique et gestion des réseaux internes ainsi que la gestion des tickets incidents',
+                'description' => 'Maintenace du parc informatique et gestion des réseaux internes ainsi que la gestion des tickets incidents.',
                 'competences' => [
                     'B1.1' => 'Gestion et maintenance du parc informatique de l\'entreprise',
                     'B1.2' => 'Résolution d\'incidents via système de tickets, support utilisateur',
@@ -116,13 +132,13 @@ class PortfolioModel {
                 'role' => 'Développeur SAP',
                 'company' => 'Sabena TECHNICS',
                 'period' => 'févier - mars 2026',
-                'description' => 'Création de nouvelles fonctionalités dans SAP.',
+                'description' => 'Développement de tuiles sur SAP S4/HANA en verion fiori (CDS Views pour créer des list report, analytics view et overview).',
                 'competences' => [
                     'B1.4' => 'Participation au développement de fonctionnalités en mode projet',
-                    'B1.5' => 'Développement et mise à disposition de nouvelles fonctionnalités SAP',
+                    'B1.5' => 'Développement et mise à disposition de nouvelles fonctionnalités SAP', 
                     'B1.6' => 'Développement professionnel : acquisition de compétences SAP'
                 ]
-            ]
+                ],
         ];
     }
     
@@ -216,6 +232,52 @@ class PortfolioModel {
             }
         }
         return [];
+    }
+    
+    /**
+     * Retourne les données de veille technologique avec pagination
+     * @param int $page Numéro de la page (par défaut 1)
+     */
+    public function getTechWatch($page = 1) {
+        $parser = new RSSFeedParser();
+        $all_articles = $parser->getArticles(100); // Charger tous les articles
+        
+        // Configuration de la pagination
+        $articles_per_page = 5;
+        $total_articles = count($all_articles);
+        $total_pages = ceil($total_articles / $articles_per_page);
+        
+        // Valider le numéro de page
+        $page = max(1, min($page, max(1, $total_pages)));
+        
+        // Calculer l'offset
+        $offset = ($page - 1) * $articles_per_page;
+        
+        // Récupérer les articles pour cette page
+        $page_articles = array_slice($all_articles, $offset, $articles_per_page);
+        
+        return [
+            'interests' => [
+                'AI', 'Machine Learning', 'Automation', 'Intelligence', 
+                'Data Analytics', 'Digital Transformation', 'SAP'
+            ],
+            'articles' => $page_articles,
+            'sources' => [
+                ['name' => 'SAP Official', 'url' => 'https://www.sap.com'],
+                ['name' => 'SAP Community', 'url' => 'https://community.sap.com'],
+                ['name' => 'SAP Learning', 'url' => 'https://learning.sap.com']
+            ],
+            'pagination' => [
+                'current_page' => $page,
+                'total_pages' => $total_pages,
+                'total_articles' => $total_articles,
+                'articles_per_page' => $articles_per_page,
+                'has_prev' => $page > 1,
+                'has_next' => $page < $total_pages,
+                'prev_page' => $page > 1 ? $page - 1 : null,
+                'next_page' => $page < $total_pages ? $page + 1 : null
+            ]
+        ];
     }
 }
 ?>

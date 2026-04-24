@@ -10,13 +10,15 @@ class PortfolioController {
     
     public function index() {
         $section = isset($_GET['section']) ? $_GET['section'] : 'about';
+        $tech_watch_page = isset($_GET['tech_page']) ? intval($_GET['tech_page']) : 1;
         
         $data = [
             'section' => $section,
             'profile' => $this->model->getProfile(),
             'skills' => $this->model->getSkills(),
             'projects' => $this->model->getProjects(),
-            'experience' => $this->model->getExperience()
+            'experience' => $this->model->getExperience(),
+            'tech_watch' => $this->model->getTechWatch($tech_watch_page)
         ];
         
         require_once 'views/portfolio.php';
