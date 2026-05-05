@@ -7,27 +7,53 @@
         <h2 class="section-title">Projets</h2>
     </div>
     
-    <div class="projects-grid">
-        <?php foreach ($data['projects'] as $project): ?>
-        <div class="project-card" data-project-id="<?php echo $project['id']; ?>" onclick="viewProject(<?php echo $project['id']; ?>)">
-            <h3 class="project-title"><?php echo htmlspecialchars($project['title']); ?></h3>
-            <p class="project-description"><?php echo htmlspecialchars($project['description']); ?></p>
-            <div class="project-tech">
-                <?php foreach ($project['tech'] as $tech): ?>
-                <span class="tech-tag"><?php echo htmlspecialchars($tech); ?></span>
+    <?php
+    // Grouper les projets par type
+    $projectsByType = [];
+    foreach ($data['projects'] as $project) {
+        $type = isset($project['type']) ? $project['type'] : 'academique';
+        if (!isset($projectsByType[$type])) {
+            $projectsByType[$type] = [];
+        }
+        $projectsByType[$type][] = $project;
+    }
+    
+    // Définir l'ordre et les labels
+    $typeLabels = [
+        'professionnel' => 'Projets Professionnels',
+        'academique' => 'Projets Académiques'
+    ];
+    $typeOrder = ['professionnel', 'academique'];
+    ?>
+    
+    <?php foreach ($typeOrder as $type): ?>
+        <?php if (isset($projectsByType[$type]) && !empty($projectsByType[$type])): ?>
+        <div class="projects-category">
+            <h3 class="category-title"><?php echo $typeLabels[$type]; ?></h3>
+            <div class="projects-grid">
+                <?php foreach ($projectsByType[$type] as $project): ?>
+                <div class="project-card" data-project-id="<?php echo $project['id']; ?>" onclick="viewProject(<?php echo $project['id']; ?>)">
+                    <h3 class="project-title"><?php echo htmlspecialchars($project['title']); ?></h3>
+                    <p class="project-description"><?php echo htmlspecialchars($project['description']); ?></p>
+                    <div class="project-tech">
+                        <?php foreach ($project['tech'] as $tech): ?>
+                        <span class="tech-tag"><?php echo htmlspecialchars($tech); ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php if (isset($project['competences']) && !empty($project['competences'])): ?>
+                    <div class="project-competences">
+                        <span class="competences-label">Compétences :</span>
+                        <?php foreach (array_keys($project['competences']) as $compCode): ?>
+                        <span class="competence-badge"><?php echo htmlspecialchars($compCode); ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php endif; ?>
+                </div>
                 <?php endforeach; ?>
             </div>
-            <?php if (isset($project['competences']) && !empty($project['competences'])): ?>
-            <div class="project-competences">
-                <span class="competences-label">Compétences :</span>
-                <?php foreach (array_keys($project['competences']) as $compCode): ?>
-                <span class="competence-badge"><?php echo htmlspecialchars($compCode); ?></span>
-                <?php endforeach; ?>
-            </div>
-            <?php endif; ?>
         </div>
-        <?php endforeach; ?>
-    </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
     
     <div id="project-modal" class="modal">
         <div class="modal-content">

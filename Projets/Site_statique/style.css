@@ -74,6 +74,8 @@ main section h2{
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 h2 {
@@ -97,53 +99,61 @@ h2 {
 .content {
     display: flex;
     flex-direction: column;
-    align-items: left;
-    width: 80%;
-    text-align: left;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .conteneur1 {
     display: flex;               /* Utilisation de Flexbox pour aligner l'image et le texte */
     align-items: center;         /* Aligne l'image et le texte au centre verticalement */
     margin-bottom: 20px;         /* Ajoute un espace en bas */
-    margin-left: 100px;
+    gap: 30px;                   /* Espacement entre image et texte */
+    padding: 0 20px;             /* Padding au lieu de margin pour meilleure responsivité */
+    flex-wrap: wrap;             /* Permet au contenu de se dérouler sur mobile */
 }
 
 .conteneur1 img {
-    width: 500px;                /* Largeur de l'image */
+    max-width: 500px;            /* Largeur maximale de l'image */
+    width: 100%;                 /* Adaptative sur mobile */
     height: auto;                /* Hauteur automatique pour garder les proportions */
-    margin-right: 200px;          /* Espacement entre l'image et le texte */
     text-align: center;
+    flex-shrink: 0;              /* Empêche l'image de se réduire */
 }
 
 .conteneur1 p {
-    /*flex: 1;                     /* Le texte prend tout l'espace restant */
+    flex: 1;                     /* Le texte prend tout l'espace restant */
     line-height: 1.6;            /* Espacement entre les lignes du texte */
     text-align: justify;
-    width: 600px;
-    margin-left: 100px;
+    min-width: 250px;            /* Largeur minimale pour éviter superposition */
     font-size: 20px;
 }
 .conteneur2 {
     display: flex;               /* Utilisation de Flexbox pour aligner l'image et le texte */
     align-items: center;         /* Aligne l'image et le texte au centre verticalement */
     margin-bottom: 20px;         /* Ajoute un espace en bas */
-    margin-left: 50px;
+    gap: 30px;                   /* Espacement entre image et texte */
+    padding: 0 20px;             /* Padding au lieu de margin */
+    flex-wrap: wrap;             /* Permet au contenu de se dérouler sur mobile */
+    flex-direction: row-reverse;  /* Inverse l'ordre pour conteneur2 (image à droite) */
 }
 
 .conteneur2 img {
-    width: 500px;                /* Largeur de l'image */
+    max-width: 500px;            /* Largeur maximale de l'image */
+    width: 100%;                 /* Adaptative sur mobile */
     height: auto;                /* Hauteur automatique pour garder les proportions */
-    margin-left: 150px;          /* Espacement entre l'image et le texte */
     text-align: center;
+    flex-shrink: 0;              /* Empêche l'image de se réduire */
 }
 
 .conteneur2 p {
-    /*flex: 1;                     /* Le texte prend tout l'espace restant */
+    flex: 1;                     /* Le texte prend tout l'espace restant */
     line-height: 1.6;            /* Espacement entre les lignes du texte */
     text-align: justify;
-    width: 600px;
-    margin-left: 160px;
+    min-width: 250px;            /* Largeur minimale pour éviter superposition */
     font-size: 20px;
 }
 .content div {
@@ -239,4 +249,46 @@ nav .menu-deroulant .sous-menu li a {
 nav .menu-deroulant .sous-menu li a:hover {
     background-color: rgb(133, 194, 171);
     color: white;
+}
+
+/* Media queries pour responsivité mobile */
+@media (max-width: 768px) {
+    .conteneur1,
+    .conteneur2 {
+        flex-direction: column;
+        padding: 0 10px;
+    }
+
+    .conteneur1 img,
+    .conteneur2 img {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .conteneur1 p,
+    .conteneur2 p {
+        font-size: 16px;
+        min-width: 100%;
+        text-align: left;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .service {
+        padding: 15px;
+    }
+
+    .content {
+        width: 95%;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        border-bottom: 1px solid black;
+    }
 }

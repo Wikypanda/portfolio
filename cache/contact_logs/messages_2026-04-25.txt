@@ -1,0 +1,57 @@
+
+============================================================
+[2026-04-25 13:19:25] Message de: elias
+Email: babinoycycug@gmail.com
+Email envoyé: NON (mode local)
+Message:
+test2
+============================================================
+============================================================
+[2026-04-25 13:19:39] Message de: elias
+Email: babinoycycug@gmail.com
+Email envoyé: NON (mode local)
+Message:
+test2
+============================================================
+============================================================
+[2026-04-25 13:19:41] Message de: elias
+Email: babinoycycug@gmail.com
+Email envoyé: NON (mode local)
+Message:
+test2
+============================================================
+============================================================
+[2026-04-25 13:21:05] Message de: Test
+Email: test@test.com
+Email envoyé: NON (mode local)
+Message:
+test
+============================================================
+============================================================
+[2026-04-25 13:21:12] Message de: Test
+Email: test@test.com
+Email envoyé: NON (mode local)
+Message:
+test
+============================================================
+============================================================
+[2026-04-25 13:21:49] Message de: Test
+Email: test@test.com
+Email envoyé: NON (mode local)
+Message:
+test message
+============================================================
+============================================================
+[2026-04-25 13:23:00] Message de: elias
+Email: babinoycycug@gmail.com
+Email envoyé: NON (mode local)
+Message:
+ttff
+============================================================
+============================================================
+[2026-04-25 13:23:53] Message de: julie
+Email: babinoycycug@gmail.com
+Email envoyé: NON (mode local)
+Message:
+jtm
+============================================================

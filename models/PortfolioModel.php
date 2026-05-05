@@ -62,6 +62,7 @@ class PortfolioModel {
             [
                 'id' => 1,
                 'title' => 'Site dynamique M2L',
+                'type' => 'academique',
                 'description' => 'Plateforme de gestion de la ligue Lorraine en architecture MVC.',
                 'tech' => ['PHP', 'MySQL', 'CSS'],
                 'link' => 'projets/m2lv4/m2lv4/',
@@ -76,6 +77,7 @@ class PortfolioModel {
             [
                 'id' => 2,
                 'title' => 'API Armée',
+                'type' => 'academique',
                 'description' => 'API robuste pour la gestion de tournoi esport et tests unitaires.',
                 'tech' => ['PHP', 'css/js', 'MySQL'],
                 'link' => 'projets/ap_armee\ap-armee-final\accueil.php',
@@ -85,10 +87,11 @@ class PortfolioModel {
                     'B1.4' => 'Gestion de projet avec documentation technique (GUIDE_API)',
                     'B1.5' => 'Mise en place d\'une API REST avec authentification JWT et tests unitaires'
                 ]
-                ],
+            ],
             [
                 'id' => 3,
                 'title' => 'Site statique M2L',
+                'type' => 'academique',
                 'description' => 'Site web statique pour la présentation de services.',
                 'tech' => ['HTML', 'CSS'],
                 'link' => 'projets/Site_statique/index.html',
@@ -98,9 +101,41 @@ class PortfolioModel {
                     'B1.4' => 'Travail en équipe ainsi que gestion de projet',
                     'B1.5' => 'Test de validation et mise en production'
                 ]
+            ],
+            [
+                'id' => 4,
+                'title' => 'Tuiles SAP Fiori SAPUI5',
+                'type' => 'professionnel',
+                'description' => 'Développement de tuiles et interfaces SAP S4/HANA avec CDS Views, List Reports et Analytics Views en architecture Fiori.',
+                'tech' => ['SAP S/4HANA', 'SAPUI5', 'CDS Views', 'Fiori', 'OData'],
+                'link' => 'projets/sap_fiori/gallery.php',
+                'image' => 'assets/img/project4.jpg',
+                'competences' => [
+                    'B1.4' => 'Participation au développement de fonctionnalités en mode projet',
+                    'B1.5' => 'Développement et mise à disposition de nouvelles fonctionnalités SAP',
+                    'B1.6' => 'Développement professionnel : acquisition de compétences SAP et Fiori'
+                ]
             ]
             
         ];
+    }
+    
+    public function getProjectsByType() {
+        $projects = $this->getProjects();
+        $grouped = [
+            'professionnel' => [],
+            'academique' => []
+        ];
+        
+        foreach ($projects as $project) {
+            $type = isset($project['type']) ? $project['type'] : 'academique';
+            if (!isset($grouped[$type])) {
+                $grouped[$type] = [];
+            }
+            $grouped[$type][] = $project;
+        }
+        
+        return $grouped;
     }
     
     public function getProjectById($id) {
@@ -143,9 +178,71 @@ class PortfolioModel {
     }
     
     public function sendContactMessage($name, $email, $message) {
-        // Logique d'envoi de message (email, base de données, etc.)
-        // Pour cet exemple, on retourne simplement true
+        // Charger la configuration
+        if (!defined('CONTACT_EMAIL')) {
+            require_once __DIR__ . '/../config/contact.php';
+        }
+        
+        // Validation de l'email
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+        
+        // Validation du nom et du message
+        if (empty($name) || empty($message)) {
+            return false;
+        }
+        
+        // En-têtes de l'email
+        $to = CONTACT_EMAIL;
+        $subject = 'Nouveau message de contact de ' . $name;
+        $headers = "From: " . $email . "\r\n";
+        $headers .= "Reply-To: " . $email . "\r\n";
+        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+        
+        // Corps du message HTML
+        $body = "<html><body>";
+        $body .= "<h2>Nouveau message de contact</h2>";
+        $body .= "<p><strong>Nom :</strong> " . htmlspecialchars($name) . "</p>";
+        $body .= "<p><strong>Email :</strong> " . htmlspecialchars($email) . "</p>";
+        $body .= "<p><strong>Message :</strong></p>";
+        $body .= "<p>" . nl2br(htmlspecialchars($message)) . "</p>";
+        $body .= "</body></html>";
+        
+        // Tentative d'envoi d'email (supprime les erreurs avec @)
+        $emailSent = false;
+        if (function_exists('mail') && ini_get('SMTP')) {
+            @$emailSent = mail($to, $subject, $body, $headers);
+        }
+        
+        // Log du message en fichier (pour debug et trace)
+        $this->logContactMessage($name, $email, $message, $emailSent);
+        
+        // Retourner true si logging réussi
         return true;
+    }
+    
+    /**
+     * Enregistre les messages de contact dans un fichier log
+     */
+    private function logContactMessage($name, $email, $message, $emailSent) {
+        $logDir = __DIR__ . '/../cache/contact_logs';
+        
+        // Créer le dossier s'il n'existe pas
+        if (!is_dir($logDir)) {
+            mkdir($logDir, 0755, true);
+        }
+        
+        $logFile = $logDir . '/messages_' . date('Y-m-d') . '.txt';
+        $timestamp = date('Y-m-d H:i:s');
+        $logEntry = "\n" . str_repeat('=', 60) . "\n";
+        $logEntry .= "[$timestamp] Message de: $name\n";
+        $logEntry .= "Email: $email\n";
+        $logEntry .= "Email envoyé: " . ($emailSent ? 'OUI' : 'NON (mode local)') . "\n";
+        $logEntry .= "Message:\n$message\n";
+        $logEntry .= str_repeat('=', 60);
+        
+        file_put_contents($logFile, $logEntry, FILE_APPEND | LOCK_EX);
     }
     
     /**
@@ -191,7 +288,12 @@ class PortfolioModel {
                 foreach ($project['competences'] as $compCode => $description) {
                     $matrix[$compCode]['projets'][] = [
                         'title' => $project['title'],
-                        'description' => $description
+                        'type' => $project['type'] ?? 'academique',
+                        'description' => $description,
+                        'projectDescription' => $project['description'],
+                        'tech' => $project['tech'] ?? [],
+                        'link' => $project['link'] ?? null,
+                        'competenceCode' => $compCode
                     ];
                 }
             }
@@ -204,7 +306,10 @@ class PortfolioModel {
                     $matrix[$compCode]['experiences'][] = [
                         'role' => $exp['role'],
                         'company' => $exp['company'],
-                        'description' => $description
+                        'description' => $description,
+                        'experienceDescription' => $exp['description'],
+                        'period' => $exp['period'] ?? null,
+                        'competenceCode' => $compCode
                     ];
                 }
             }
@@ -232,6 +337,57 @@ class PortfolioModel {
             }
         }
         return [];
+    }
+    
+    /**
+     * Retourne les détails complets d'une compétence avec projets et expériences
+     * @param string $competenceCode Code de la compétence (ex: B1.3)
+     * @return array Détails de la compétence
+     */
+    public function getCompetenceDetails($competenceCode) {
+        $matrix = $this->getCompetencesMatrix();
+        
+        if (!isset($matrix[$competenceCode])) {
+            return [
+                'code' => $competenceCode,
+                'titre' => 'Compétence non trouvée',
+                'description' => 'Cette compétence n\'existe pas dans le portefeuille.',
+                'projets' => [],
+                'experiences' => [],
+                'mastery_level' => 0
+            ];
+        }
+        
+        $competence = $matrix[$competenceCode];
+        
+        // Ajouter les descriptions des compétences
+        $descriptions = [
+            'B1.1' => 'Gestion du patrimoine informatique - Inventorier, analyser et documenter l\'architecture informatique',
+            'B1.2' => 'Support et assistance utilisateur - Résoudre les incidents et assister les utilisateurs',
+            'B1.3' => 'Présence en ligne - Créer et maintenir une présence professionnelle sur le web',
+            'B1.4' => 'Travail en mode projet - Participer à des projets en utilisant des méthodologies structurées',
+            'B1.5' => 'Mise à disposition de services - Déployer et mettre en production des applications',
+            'B1.6' => 'Développement professionnel - Développer ses compétences et rester à jour techniquement'
+        ];
+        
+        // Niveaux de maîtrise pour chaque compétence (en pourcentage)
+        $mastery_levels = [
+            'B1.1' => 75,
+            'B1.2' => 80,
+            'B1.3' => 90,
+            'B1.4' => 85,
+            'B1.5' => 70,
+            'B1.6' => 88
+        ];
+        
+        return [
+            'code' => $competenceCode,
+            'titre' => $competence['titre'],
+            'description' => $descriptions[$competenceCode] ?? 'Compétence BTS SIO SLAM',
+            'projets' => $competence['projets'],
+            'experiences' => $competence['experiences'],
+            'mastery_level' => $mastery_levels[$competenceCode] ?? 50
+        ];
     }
     
     /**

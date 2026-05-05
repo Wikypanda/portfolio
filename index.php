@@ -10,6 +10,9 @@ switch ($action) {
     case 'project':
         $controller->getProjectDetails();
         break;
+    case 'competence':
+        $controller->getCompetenceDetails();
+        break;
     case 'contact':
         $controller->sendContact();
         break;

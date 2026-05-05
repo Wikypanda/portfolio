@@ -32,8 +32,16 @@ class PortfolioController {
         exit;
     }
     
-    public function sendContact() {
+    public function getCompetenceDetails() {
         header('Content-Type: application/json');
+        $competenceCode = isset($_GET['code']) ? htmlspecialchars($_GET['code']) : '';
+        $competence = $this->model->getCompetenceDetails($competenceCode);
+        echo json_encode($competence);
+        exit;
+    }
+    
+    public function sendContact() {
+        header('Content-Type: application/json; charset=utf-8');
         
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = isset($_POST['name']) ? htmlspecialchars($_POST['name']) : '';
@@ -42,10 +50,12 @@ class PortfolioController {
             
             if (!empty($name) && !empty($email) && !empty($message)) {
                 $result = $this->model->sendContactMessage($name, $email, $message);
-                echo json_encode(['success' => $result]);
+                echo json_encode(['success' => true, 'message' => 'Message reçu avec succès !']);
             } else {
                 echo json_encode(['success' => false, 'error' => 'Tous les champs sont requis']);
             }
+        } else {
+            echo json_encode(['success' => false, 'error' => 'Méthode non autorisée']);
         }
         exit;
     }

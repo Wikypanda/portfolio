@@ -40,18 +40,18 @@
         
         <form id="contact-form" class="contact-form">
             <div class="form-group">
-                <label for="name">Nom</label>
-                <input type="text" id="name" name="name" required>
+                <label for="name">Nom complet</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom" required>
             </div>
             <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
             </div>
             <div class="form-group">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
+                <textarea id="message" name="message" placeholder="Votre message..." rows="5" required></textarea>
             </div>
-            <button type="submit" class="submit-btn">Envoyer</button>
+            <button type="submit" class="submit-btn">Envoyer le message</button>
         </form>
         <div id="form-message" class="form-message"></div>
     </div>
